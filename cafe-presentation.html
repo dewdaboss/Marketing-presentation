@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cafe Marketing &amp; Growth Proposal — Creative Team Production</title>
+<style>
+  @font-face{font-family:'Inter';font-style:normal;font-weight:300;font-display:block;
+    src:url('vendor/fonts/Inter-300.woff2') format('woff2');}
+  @font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:block;
+    src:url('vendor/fonts/Inter-400.woff2') format('woff2');}
+  @font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:block;
+    src:url('vendor/fonts/Inter-500.woff2') format('woff2');}
+  @font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:block;
+    src:url('vendor/fonts/Inter-600.woff2') format('woff2');}
+  @font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:block;
+    src:url('vendor/fonts/Inter-700.woff2') format('woff2');}
+  @font-face{font-family:'Inter';font-style:normal;font-weight:800;font-display:block;
+    src:url('vendor/fonts/Inter-800.woff2') format('woff2');}
+  @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400;font-display:block;
+    src:url('vendor/fonts/SpaceGrotesk-400.woff2') format('woff2');}
+  @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:block;
+    src:url('vendor/fonts/SpaceGrotesk-500.woff2') format('woff2');}
+  @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:block;
+    src:url('vendor/fonts/SpaceGrotesk-700.woff2') format('woff2');}
+</style>
+<style>
+  :root{
+    --black:#070808;
+    --black-2:#0c0e0d;
+    --black-3:#121513;
+    --green:#A8FF35;
+    --green-dim:rgba(168,255,53,0.14);
+    --white:#ffffff;
+    --grey:#8c918c;
+    --line:rgba(255,255,255,0.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--white);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;}
+
+  .stage-wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000;}
+  .stage{position:relative;width:1600px;height:900px;overflow:hidden;background:var(--black);transform-origin:center center;}
+  @media (max-aspect-ratio:16/9){ .stage{width:177.78vh;height:100vh;} }
+  @media (min-aspect-ratio:16/9){ .stage{width:100vw;height:56.25vw;} }
+
+  .slide{
+    position:absolute;inset:0;
+    padding:96px 96px 86px;
+    display:flex;flex-direction:column;
+    opacity:0;pointer-events:none;
+    background:var(--black);
+  }
+  .slide.active{opacity:1;pointer-events:auto;}
+
+  .head{flex:0 0 auto;margin-bottom:26px;}
+  .body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:24px;position:relative;}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;}
+  .cols.wide-left{grid-template-columns:1.2fr 0.8fr;}
+  .cols.wide-right{grid-template-columns:0.82fr 1.18fr;}
+  .col{min-width:0;}
+
+  h1,h2{font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-0.03em;line-height:0.98;}
+  .eyebrow{
+    font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:500;
+    letter-spacing:0.38em;text-transform:uppercase;color:var(--green);
+    margin-bottom:18px;display:flex;align-items:center;gap:14px;
+  }
+  .eyebrow::before{content:"";width:32px;height:1px;background:var(--green);flex:0 0 auto;}
+
+  .h-xl{font-size:96px;}
+  .h-l{font-size:74px;}
+  .h-m{font-size:56px;}
+  .h-s{font-size:40px;}
+  .sub{font-size:19px;font-weight:300;line-height:1.55;color:var(--grey);max-width:680px;}
+  .sub.sm{font-size:15.5px;line-height:1.5;}
+  .green{color:var(--green);}
+  .mono{font-family:'Space Grotesk',sans-serif;}
+
+  /* overlays */
+  .vignette{position:absolute;inset:0;pointer-events:none;z-index:50;
+    background:radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(0,0,0,0.65) 100%);}
+  .grain{position:absolute;inset:0;pointer-events:none;z-index:51;opacity:0.03;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.8'/></svg>");}
+  .top-accent{position:absolute;top:0;left:0;right:0;height:2px;z-index:52;opacity:0.55;
+    background:linear-gradient(90deg,transparent,rgba(168,255,53,0.65) 50%,transparent);}
+  .orb{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;background:var(--green);}
+  .bg-grid{position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse at center,#000 35%,transparent 85%);}
+
+  /* chrome */
+  .logo-slot{position:absolute;top:38px;left:96px;z-index:60;display:flex;align-items:center;gap:14px;}
+  .logo-slot img{height:36px;display:block;}
+  .logo-fallback{display:flex;flex-direction:column;gap:4px;}
+  .logo-fallback .l1{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.22em;color:#fff;}
+  .logo-fallback .l2{font-family:'Space Grotesk',sans-serif;font-size:9px;letter-spacing:0.4em;color:var(--green);}
+  .slide-num{position:absolute;top:42px;right:96px;z-index:60;
+    font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.3em;color:var(--grey);text-transform:uppercase;}
+  .slide-num b{color:var(--green);font-weight:600;}
+
+  .nav{position:absolute;left:96px;right:96px;bottom:28px;z-index:60;display:flex;align-items:center;gap:22px;}
+  .nav-btn{background:rgba(255,255,255,0.04);border:1px solid var(--line);color:#fff;width:36px;height:36px;
+    border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;
+    transition:border-color 0.2s,color 0.2s;}
+  .nav-btn:hover{border-color:var(--green);color:var(--green);}
+  .progress{flex:1;height:2px;background:rgba(255,255,255,0.12);position:relative;cursor:pointer;}
+  .progress-bar{position:absolute;left:0;top:0;bottom:0;background:var(--green);width:10%;transition:width 0.35s ease;}
+  .nav-meta{font-family:'Space Grotesk',sans-serif;font-size:10px;letter-spacing:0.25em;color:var(--grey);text-transform:uppercase;white-space:nowrap;}
+
+  /* components */
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;
+    border:1px solid rgba(168,255,53,0.35);background:rgba(168,255,53,0.08);
+    font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--green);}
+
+  .card{background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.015));
+    border:1px solid var(--line);border-radius:16px;padding:28px;position:relative;overflow:hidden;}
+  .card.accent{border-color:rgba(168,255,53,0.35);background:linear-gradient(180deg,rgba(168,255,53,0.09),rgba(168,255,53,0.02));}
+  .card-num{font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:0.25em;color:var(--green);margin-bottom:12px;}
+  .card h3{font-size:21px;font-weight:700;margin-bottom:8px;letter-spacing:-0.01em;}
+  .card p{font-size:14.5px;color:var(--grey);line-height:1.52;}
+
+  .grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+
+  .big-stat{font-family:'Space Grotesk',sans-serif;font-size:66px;font-weight:700;color:var(--green);line-height:1;letter-spacing:-0.04em;}
+  .big-stat-label{font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:var(--grey);margin-top:8px;font-family:'Space Grotesk',sans-serif;}
+
+  .check-list{list-style:none;display:flex;flex-direction:column;gap:14px;}
+  .check-list li{display:flex;align-items:flex-start;gap:14px;font-size:16.5px;line-height:1.45;color:#e8ece8;}
+  .check-list .dot{width:22px;height:22px;border-radius:50%;background:var(--green-dim);border:1px solid rgba(168,255,53,0.5);
+    color:var(--green);display:flex;align-items:center;justify-content:center;font-size:11px;flex:0 0 auto;margin-top:2px;}
+
+  /* radar map for 3-5 km radius */
+  .radar{position:relative;width:430px;height:430px;margin:0 auto;display:flex;align-items:center;justify-content:center;}
+  .radar-ring{position:absolute;border-radius:50%;border:1px dashed rgba(168,255,53,0.35);}
+  .radar-ring.r1{width:140px;height:140px;background:rgba(168,255,53,0.12);border-style:solid;}
+  .radar-ring.r2{width:280px;height:280px;background:rgba(168,255,53,0.06);}
+  .radar-ring.r3{width:420px;height:420px;background:rgba(168,255,53,0.025);}
+  .radar-center{position:relative;z-index:2;width:62px;height:62px;border-radius:50%;background:var(--green);
+    color:#070808;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:12px;letter-spacing:0.06em;text-align:center;box-shadow:0 0 40px rgba(168,255,53,0.5);}
+  .radar-label{position:absolute;font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.2em;color:var(--green);
+    background:#070808;padding:3px 9px;border:1px solid rgba(168,255,53,0.35);border-radius:999px;}
+  .radar-label.l1{top:138px;right:112px;}
+  .radar-label.l2{top:64px;right:48px;}
+  .radar-label.l3{top:-6px;left:50%;transform:translateX(-50%);}
+
+  .cta-mock{display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border-radius:12px;
+    background:var(--green);color:#070808;font-weight:700;font-size:16px;letter-spacing:-0.01em;}
+  .cta-mock span.ico{font-size:18px;}
+
+  /* funnel bar */
+  .funnel-row{display:flex;align-items:center;gap:22px;padding:18px 24px;border-radius:14px;
+    border:1px solid var(--line);background:var(--black-2);}
+  .funnel-step{font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:0.25em;color:var(--green);width:90px;flex:0 0 auto;}
+  .funnel-title{font-size:20px;font-weight:700;width:240px;flex:0 0 auto;}
+  .funnel-desc{font-size:14.5px;color:var(--grey);flex:1;}
+
+  /* flow strip */
+  .flow-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:stretch;}
+  .flow-node{padding:24px 20px;border-radius:14px;border:1px solid var(--line);background:var(--black-2);
+    display:flex;flex-direction:column;justify-content:space-between;position:relative;}
+  .flow-node.hi{border-color:rgba(168,255,53,0.5);background:rgba(168,255,53,0.06);}
+  .flow-arrow{position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:var(--green);font-size:14px;z-index:2;}
+
+  /* demo chart bars */
+  .chart{display:flex;align-items:flex-end;gap:18px;height:185px;padding:18px 16px 0;border-bottom:1px solid var(--line);}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;justify-content:flex-end;}
+  .bar{width:100%;max-width:64px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--green),rgba(168,255,53,0.22));transform-origin:bottom;}
+  .bar-lbl{font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.15em;color:var(--grey);padding-bottom:8px;}
+
+  .disclaimer{font-family:'Space Grotesk',sans-serif;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--grey);padding:6px 12px;border:1px solid var(--line);border-radius:999px;display:inline-block;}
+
+  /* print */
+  @media print{
+    @page{size:1600px 900px;margin:0;}
+    html,body{overflow:visible;background:#000;}
+    .stage-wrap{position:static;display:block;}
+    .stage{width:1600px;height:auto;overflow:visible;transform:none !important;}
+    .slide{position:relative;width:1600px;height:900px;opacity:1 !important;pointer-events:auto;page-break-after:always;}
+    .nav,.vignette,.grain{display:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="top-accent"></div>
+    <div class="bg-grid"></div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+
+    <!-- Global Header Chrome -->
+    <div class="logo-slot" id="logoSlot">
+      <div class="logo-fallback">
+        <span class="l1">CREATIVE TEAM PRODUCTION</span>
+        <span class="l2">INDORE · CAFE GROWTH PARTNER</span>
+      </div>
+    </div>
+    <div class="slide-num" id="slideNum"><b>01</b> / 10</div>
+
+    <!-- ==================== SLIDE 01: COVER ==================== -->
+    <section class="slide active" id="s1">
+      <div class="orb" style="width:520px;height:520px;top:-140px;right:-120px;opacity:0.14;"></div>
+      <div class="orb" style="width:380px;height:380px;bottom:-120px;left:-90px;opacity:0.08;"></div>
+      <div class="body" style="justify-content:center;gap:30px;">
+        <div class="anim"><span class="pill">Cafe Marketing &amp; Production Proposal · Indore</span></div>
+        <h1 class="h-xl anim">Turn your cafe into<br><span class="green">Indore's next<br>destination.</span></h1>
+        <p class="sub anim" style="max-width:760px;">
+          We are a <strong style="color:#fff;">dedicated, five-person creative production and marketing team</strong>,
+          operating as a single powerhouse — built to turn online attention into real walk-in footfall.
+        </p>
+        <div class="anim" style="display:flex;gap:36px;margin-top:10px;padding-top:26px;border-top:1px solid var(--line);max-width:860px;">
+          <div>
+            <div class="mono green" style="font-size:26px;font-weight:700;">5</div>
+            <div class="mono" style="font-size:10px;letter-spacing:0.25em;color:var(--grey);margin-top:4px;">IN-HOUSE SPECIALISTS</div>
+          </div>
+          <div>
+            <div class="mono green" style="font-size:26px;font-weight:700;">15</div>
+            <div class="mono" style="font-size:10px;letter-spacing:0.25em;color:var(--grey);margin-top:4px;">VIDEO SHOOTS &amp; EDITS / MO</div>
+          </div>
+          <div>
+            <div class="mono green" style="font-size:26px;font-weight:700;">3–5 km</div>
+            <div class="mono" style="font-size:10px;letter-spacing:0.25em;color:var(--grey);margin-top:4px;">HYPER-LOCAL AD RADIUS</div>
+          </div>
+          <div>
+            <div class="mono green" style="font-size:26px;font-weight:700;">100%</div>
+            <div class="mono" style="font-size:10px;letter-spacing:0.25em;color:var(--grey);margin-top:4px;">ACCOUNTABILITY</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 02: 5-PERSON POWERHOUSE ==================== -->
+    <section class="slide" id="s2">
+      <div class="head anim">
+        <div class="eyebrow">Who We Are</div>
+        <h2 class="h-m">Five specialists. <span class="green">One powerhouse.</span></h2>
+      </div>
+      <div class="body">
+        <p class="sub sm anim" style="max-width:880px;">
+          Instead of juggling freelancers who don't talk to each other, your cafe gets a dedicated five-person
+          unit working under one roof — unified on strategy, visual quality, and measurable footfall.
+        </p>
+        <div class="grid-5">
+          <div class="card accent anim">
+            <div class="card-num">01 / LEAD</div>
+            <h3>Account Manager</h3>
+            <p>Full social media handling, content calendars, posting schedules, SEO captions, and creator coordination.</p>
+          </div>
+          <div class="card anim">
+            <div class="card-num">02 / GROWTH</div>
+            <h3>Meta Ads Manager</h3>
+            <p>Hyper-local performance campaigns (3–5 km radius), video hooks, A/B testing, and 'Get Directions' optimization.</p>
+          </div>
+          <div class="card anim">
+            <div class="card-num">03 / CAMERA</div>
+            <h3>Shoot Director / DOP</h3>
+            <p>On-location cafe shoots capturing espresso pours, signature dishes, ambiance, and story-driven hooks.</p>
+          </div>
+          <div class="card anim">
+            <div class="card-num">04 / POST</div>
+            <h3>Video Editor</h3>
+            <p>High-retention reels, color grading, sound design, and crisp pacing engineered for Indore feeds.</p>
+          </div>
+          <div class="card anim">
+            <div class="card-num">05 / BRAND</div>
+            <h3>Design &amp; Web Lead</h3>
+            <p>6–8 brand-aligned posters monthly, visual identity consistency, landing pages, and digital web presence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 03: MONTHLY ACCOUNT MANAGEMENT ==================== -->
+    <section class="slide" id="s3">
+      <div class="head anim">
+        <div class="eyebrow">01 · Monthly Account Management &amp; Content</div>
+        <h2 class="h-m">Consistent presence, <span class="green">zero stress</span> for you.</h2>
+      </div>
+      <div class="body">
+        <div class="cols wide-left">
+          <div class="col" style="display:flex;flex-direction:column;gap:22px;">
+            <p class="sub sm anim">
+              Led by our dedicated <strong style="color:#fff;">Account Manager</strong>, we take full ownership of your
+              cafe's social media — so you stay focused on hospitality while your brand grows every single day.
+            </p>
+            <ul class="check-list">
+              <li class="anim"><span class="dot">✓</span><span><strong style="color:#fff;">15 Professional Video Shoots &amp; Edits / month</strong> — shot on-site, color-graded, and cut for maximum retention.</span></li>
+              <li class="anim"><span class="dot">✓</span><span><strong style="color:#fff;">6–8 Brand-Aligned Posters</strong> — menu spotlights, seasonal specials, events, and story-ready graphics.</span></li>
+              <li class="anim"><span class="dot">✓</span><span><strong style="color:#fff;">SEO-Optimized Captions</strong> — written for Instagram &amp; Google discovery with clear cafe visit CTAs.</span></li>
+              <li class="anim"><span class="dot">✓</span><span><strong style="color:#fff;">Local Indore Hashtags &amp; Tagging</strong> — reaching nearby coffee lovers, students, and weekend crowds.</span></li>
+            </ul>
+          </div>
+          <div class="col" style="display:flex;flex-direction:column;gap:18px;">
+            <div class="card accent anim" style="display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div class="big-stat">15</div>
+                <div class="big-stat-label">Pro Videos / Month</div>
+              </div>
+              <div class="mono" style="font-size:12px;color:var(--grey);text-align:right;">Shoot + Edit +<br>Color + Audio</div>
+            </div>
+            <div class="card anim" style="display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div class="big-stat" style="color:#fff;">6–8</div>
+                <div class="big-stat-label">Branded Posters / Mo</div>
+              </div>
+              <div class="mono" style="font-size:12px;color:var(--grey);text-align:right;">Feed + Story +<br>Promo Ready</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 04: MONTHLY CONTENT ENGINE ==================== -->
+    <section class="slide" id="s4">
+      <div class="head anim">
+        <div class="eyebrow">Content Mix · Every Single Month</div>
+        <h2 class="h-m">Content built to make people <span class="green">crave a visit.</span></h2>
+      </div>
+      <div class="body">
+        <div class="grid-3">
+          <div class="card anim">
+            <div class="card-num">CATEGORY 01</div>
+            <h3>Signature Food &amp; Brews</h3>
+            <p>Slow-motion pours, steam reveals, plating close-ups, and menu heroes that trigger instant appetite.</p>
+          </div>
+          <div class="card accent anim">
+            <div class="card-num">CATEGORY 02</div>
+            <h3>Vibe &amp; Ambiance Reels</h3>
+            <p>Lighting, music, seating corners, and weekend energy — selling the experience before they step inside.</p>
+          </div>
+          <div class="card anim">
+            <div class="card-num">CATEGORY 03</div>
+            <h3>Behind the Bar</h3>
+            <p>Barista craft, fresh prep, and authentic team stories that build warmth, trust, and local loyalty.</p>
+          </div>
+          <div class="card anim">
+            <div class="card-num">CATEGORY 04</div>
+            <h3>Events &amp; Seasonal Drops</h3>
+            <p>6–8 crisp posters announcing new drinks, live gigs, combos, and festive cafe moments.</p>
+          </div>
+          <div class="card anim">
+            <div class="card-num">CATEGORY 05</div>
+            <h3>Local Discovery SEO</h3>
+            <p>Search-friendly captions targeting “best cafe in Indore”, neighborhood keywords, and local hashtags.</p>
+          </div>
+          <div class="card anim">
+            <div class="card-num">CATEGORY 06</div>
+            <h3>Community &amp; Proof</h3>
+            <p>Customer reactions, group hangout moments, and relatable hooks that invite tags and shares.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 05: META ADS STRATEGY ==================== -->
+    <section class="slide" id="s5">
+      <div class="head anim">
+        <div class="eyebrow">02 · Meta Ads Strategy</div>
+        <h2 class="h-m">Hyper-local ads built for <span class="green">real footfall.</span></h2>
+      </div>
+      <div class="body">
+        <div class="cols wide-right">
+          <div class="col anim">
+            <div class="radar">
+              <div class="radar-ring r3"></div>
+              <div class="radar-ring r2"></div>
+              <div class="radar-ring r1"></div>
+              <div class="radar-center">YOUR<br>CAFE</div>
+              <div class="radar-label l1">1 KM · CORE</div>
+              <div class="radar-label l2">3 KM · DAILY</div>
+              <div class="radar-label l3">5 KM · WEEKEND REACH</div>
+            </div>
+          </div>
+          <div class="col" style="display:flex;flex-direction:column;gap:22px;">
+            <p class="sub sm anim">
+              Managed by our dedicated <strong style="color:#fff;">Meta Ads Manager</strong>, every rupee is focused on
+              hungry, coffee-loving locals within a <strong style="color:var(--green);">3 to 5 kilometer radius</strong>
+              of your cafe — zero wasted impressions on people too far to visit.
+            </p>
+            <ul class="check-list">
+              <li class="anim"><span class="dot">→</span><span><strong style="color:#fff;">3–5 km Geo-Fenced Targeting</strong> around your cafe pin in Indore.</span></li>
+              <li class="anim"><span class="dot">→</span><span><strong style="color:#fff;">Strategic Video Hooks</strong> designed to stop the scroll in the first 3 seconds.</span></li>
+              <li class="anim"><span class="dot">→</span><span><strong style="color:#fff;">Direct 'Get Directions' Buttons</strong> so interested viewers navigate straight to your door.</span></li>
+            </ul>
+            <div class="anim" style="margin-top:8px;">
+              <div class="cta-mock"><span class="ico">📍</span> Get Directions · Drive Walk-Ins</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 06: AD FUNNEL ==================== -->
+    <section class="slide" id="s6">
+      <div class="head anim">
+        <div class="eyebrow">From Scroll to Seat</div>
+        <h2 class="h-m">How a reel becomes a <span class="green">filled table.</span></h2>
+      </div>
+      <div class="body" style="gap:16px;">
+        <div class="funnel-row anim">
+          <div class="funnel-step">STAGE 01</div>
+          <div class="funnel-title">3-Second Video Hook</div>
+          <div class="funnel-desc">High-contrast pour, sizzling dish, or bold Indore callout stops local scrollers instantly.</div>
+        </div>
+        <div class="funnel-row anim">
+          <div class="funnel-step">STAGE 02</div>
+          <div class="funnel-title">Desire &amp; Ambiance</div>
+          <div class="funnel-desc">Fast, cinematic cuts show the food, the vibe, and why this cafe feels worth stepping out for today.</div>
+        </div>
+        <div class="funnel-row anim">
+          <div class="funnel-step">STAGE 03</div>
+          <div class="funnel-title">Hyper-Local Delivery</div>
+          <div class="funnel-desc">Served exclusively to people within 3–5 km during peak coffee, lunch, and evening hangout windows.</div>
+        </div>
+        <div class="funnel-row anim" style="border-color:rgba(168,255,53,0.45);background:rgba(168,255,53,0.06);">
+          <div class="funnel-step">STAGE 04</div>
+          <div class="funnel-title green">'Get Directions' Tap</div>
+          <div class="funnel-desc">One tap opens Google Maps straight to your cafe — converting digital interest into physical footfall.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 07: INFLUENCER HYBRID MODEL ==================== -->
+    <section class="slide" id="s7">
+      <div class="head anim">
+        <div class="eyebrow">03 · Influencer &amp; Creator Collaboration</div>
+        <h2 class="h-m">The hybrid <span class="green">Indore creator</span> model.</h2>
+      </div>
+      <div class="body">
+        <p class="sub sm anim" style="max-width:860px;">
+          Most creator promos look shaky and inconsistent. Our hybrid model gives you the best of both worlds:
+          <strong style="color:#fff;">agency-grade video quality</strong> paired with <strong style="color:var(--green);">authentic local creator trust.</strong>
+        </p>
+        <div class="grid-2" style="gap:28px;">
+          <div class="card accent anim" style="padding:36px;">
+            <div class="card-num">WE HANDLE · PRODUCTION</div>
+            <h3 style="font-size:28px;margin-bottom:16px;">Creative Team Production</h3>
+            <ul class="check-list">
+              <li><span class="dot">✓</span><span>Shortlisting the right Indore food &amp; lifestyle creators</span></li>
+              <li><span class="dot">✓</span><span>Creative scripting, shot lists &amp; viral hook direction</span></li>
+              <li><span class="dot">✓</span><span>Professional on-site filming, lighting &amp; audio</span></li>
+              <li><span class="dot">✓</span><span>Cinema-grade editing, color grading &amp; captions</span></li>
+            </ul>
+          </div>
+          <div class="card anim" style="padding:36px;">
+            <div class="card-num">CREATORS HANDLE · DISTRIBUTION</div>
+            <h3 style="font-size:28px;margin-bottom:16px;">Local Indore Creators</h3>
+            <ul class="check-list">
+              <li><span class="dot">→</span><span>Posting the polished reel on their own active channels</span></li>
+              <li><span class="dot">→</span><span>Sharing genuine stories &amp; tags to their local followers</span></li>
+              <li><span class="dot">→</span><span>Driving organic trust &amp; word-of-mouth buzz</span></li>
+              <li><span class="dot">→</span><span>Expanding your cafe's reach across Indore communities</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 08: DEDICATED IN-HOUSE TEAM ==================== -->
+    <section class="slide" id="s8">
+      <div class="head anim">
+        <div class="eyebrow">04 · End-to-End In-House Capabilities</div>
+        <h2 class="h-m">Concept to footfall — <span class="green">zero outsourcing.</span></h2>
+      </div>
+      <div class="body">
+        <div class="flow-strip">
+          <div class="flow-node anim">
+            <div class="card-num">STEP 01</div>
+            <h3>Concept</h3>
+            <p style="font-size:14px;color:var(--grey);margin-top:8px;">Monthly themes, hooks, and campaign angles tailored to your cafe.</p>
+            <span class="flow-arrow">▸</span>
+          </div>
+          <div class="flow-node anim">
+            <div class="card-num">STEP 02</div>
+            <h3>Web Presence</h3>
+            <p style="font-size:14px;color:var(--grey);margin-top:8px;">Cohesive digital touchpoints, menu links, and brand aesthetics.</p>
+            <span class="flow-arrow">▸</span>
+          </div>
+          <div class="flow-node anim">
+            <div class="card-num">STEP 03</div>
+            <h3>Filming</h3>
+            <p style="font-size:14px;color:var(--grey);margin-top:8px;">15 dedicated on-site shoots capturing your cafe at its very best.</p>
+            <span class="flow-arrow">▸</span>
+          </div>
+          <div class="flow-node anim">
+            <div class="card-num">STEP 04</div>
+            <h3>Editing</h3>
+            <p style="font-size:14px;color:var(--grey);margin-top:8px;">Fast-paced cuts, grading, audio, and 6–8 aligned posters.</p>
+            <span class="flow-arrow">▸</span>
+          </div>
+          <div class="flow-node hi anim">
+            <div class="card-num">STEP 05</div>
+            <h3>Ad Optimization</h3>
+            <p style="font-size:14px;color:#dfe5df;margin-top:8px;">3–5 km Meta campaigns refined weekly for direction taps.</p>
+          </div>
+        </div>
+        <div class="card anim" style="display:flex;align-items:center;justify-content:space-between;padding:24px 32px;margin-top:10px;">
+          <div>
+            <div class="mono green" style="font-size:11px;letter-spacing:0.25em;">WHY THIS MATTERS</div>
+            <div style="font-size:22px;font-weight:700;margin-top:4px;">Total quality control. Single point of accountability.</div>
+          </div>
+          <div class="mono" style="font-size:12px;letter-spacing:0.18em;color:var(--grey);">5 PEOPLE · 1 VISION · 0 HANDOFF FRICTION</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 09: DATA-DRIVEN REPORTING ==================== -->
+    <section class="slide" id="s9">
+      <div class="head anim" style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;">
+        <div>
+          <div class="eyebrow">05 · Data-Driven Reporting</div>
+          <h2 class="h-m">Every decision backed by <span class="green">real data.</span></h2>
+        </div>
+        <span class="disclaimer">Illustrative Report Layout · Demo Metrics</span>
+      </div>
+      <div class="body">
+        <div class="cols wide-left">
+          <div class="card anim" style="padding:28px;">
+            <div class="card-num">MONTHLY PERFORMANCE SNAPSHOT (DEMO)</div>
+            <div class="chart">
+              <div class="bar-col"><div class="bar" data-h="42%" style="height:42%;"></div><div class="bar-lbl">WK 1</div></div>
+              <div class="bar-col"><div class="bar" data-h="58%" style="height:58%;"></div><div class="bar-lbl">WK 2</div></div>
+              <div class="bar-col"><div class="bar" data-h="76%" style="height:76%;"></div><div class="bar-lbl">WK 3</div></div>
+              <div class="bar-col"><div class="bar" data-h="94%" style="height:94%;"></div><div class="bar-lbl">WK 4</div></div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px;">
+              <div><div class="mono green" style="font-size:22px;font-weight:700;">Reach</div><div style="font-size:12px;color:var(--grey);">Local 3–5 km views</div></div>
+              <div><div class="mono green" style="font-size:22px;font-weight:700;">Taps</div><div style="font-size:12px;color:var(--grey);">'Get Directions' clicks</div></div>
+              <div><div class="mono green" style="font-size:22px;font-weight:700;">Hooks</div><div style="font-size:12px;color:var(--grey);">3-sec hold rate</div></div>
+            </div>
+          </div>
+          <div class="col" style="display:flex;flex-direction:column;gap:18px;">
+            <ul class="check-list">
+              <li class="anim"><span class="dot">01</span><span><strong style="color:#fff;">Monthly Performance Reports</strong> — clear, jargon-free breakdown of what worked and why.</span></li>
+              <li class="anim"><span class="dot">02</span><span><strong style="color:#fff;">Creative Hypothesis Testing</strong> — comparing hooks, dishes, and formats to find your winners.</span></li>
+              <li class="anim"><span class="dot">03</span><span><strong style="color:#fff;">Continuous Optimization</strong> — shifting ad spend and next month's shoot plan toward top performers.</span></li>
+            </ul>
+            <div class="card accent anim" style="padding:20px 24px;">
+              <div class="mono green" style="font-size:11px;letter-spacing:0.22em;">OUR PROMISE</div>
+              <p style="font-size:15px;color:#fff;margin-top:6px;">No vanity guesses — just transparent metrics, sharper creative, and steady month-over-month momentum.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: CLOSING ==================== -->
+    <section class="slide" id="s10">
+      <div class="orb" style="width:600px;height:600px;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.13;"></div>
+      <div class="body" style="align-items:center;text-align:center;gap:28px;">
+        <div class="anim"><span class="pill">Creative Team Production · Indore</span></div>
+        <h1 class="h-xl anim">Ready to fill<br><span class="green">every table?</span></h1>
+        <p class="sub anim" style="max-width:680px;text-align:center;">
+          One dedicated five-person team handling your content, hyper-local Meta Ads,
+          Indore creator collaborations, and monthly reporting.
+        </p>
+        <div class="anim" style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:10px;">
+          <span class="disclaimer">15 Pro Videos / Mo</span>
+          <span class="disclaimer">6–8 Posters</span>
+          <span class="disclaimer">3–5 km Meta Ads</span>
+          <span class="disclaimer">Hybrid Creators</span>
+          <span class="disclaimer">Monthly Reporting</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <div class="nav">
+      <button class="nav-btn" id="prevBtn" aria-label="Previous slide">←</button>
+      <div class="progress" id="progress"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="nav-meta">← / → · F fullscreen · P pdf</div>
+      <button class="nav-btn" id="nextBtn" aria-label="Next slide">→</button>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script>
+  (function(){
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+    var total = slides.length;
+    var cur = 0;
+    var slideNum = document.getElementById('slideNum');
+    var progressBar = document.getElementById('progressBar');
+
+    function pad(n){ return n < 10 ? '0' + n : '' + n; }
+
+    function updateNav(){
+      slideNum.innerHTML = '<b>' + pad(cur + 1) + '</b> / ' + pad(total);
+      progressBar.style.width = (((cur + 1) / total) * 100) + '%';
+    }
+
+    function animSlide(idx){
+      var el = slides[idx];
+      var items = el.querySelectorAll('.anim');
+      var bars = el.querySelectorAll('.bar');
+      var tl = gsap.timeline();
+      if (items.length) {
+        gsap.set(items, {opacity:0, y:24});
+        tl.to(items, {opacity:1, y:0, duration:0.62, stagger:0.08, ease:'power3.out'});
+      }
+      if (bars.length) {
+        gsap.set(bars, {scaleY:0});
+        tl.to(bars, {scaleY:1, duration:0.75, stagger:0.09, ease:'power3.out'}, '-=0.3');
+      }
+      return tl;
+    }
+
+    function goTo(idx){
+      if (idx < 0 || idx >= total || idx === cur) return;
+      slides[cur].classList.remove('active');
+      cur = idx;
+      slides[cur].classList.add('active');
+      updateNav();
+      animSlide(cur);
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', function(e){ e.stopPropagation(); goTo(cur + 1); });
+    document.getElementById('prevBtn').addEventListener('click', function(e){ e.stopPropagation(); goTo(cur - 1); });
+
+    document.getElementById('progress').addEventListener('click', function(e){
+      e.stopPropagation();
+      var r = this.getBoundingClientRect();
+      var p = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
+      goTo(Math.round(p * (total - 1)));
+    });
+
+    document.getElementById('stage').addEventListener('click', function(e){
+      if (e.target.closest('.nav')) return;
+      var r = this.getBoundingClientRect();
+      if ((e.clientX - r.left) / r.width > 0.3) goTo(cur + 1); else goTo(cur - 1);
+    });
+
+    window.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown') {
+        e.preventDefault(); goTo(cur + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault(); goTo(cur - 1);
+      } else if (e.key === 'f' || e.key === 'F') {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+      } else if (e.key === 'p' || e.key === 'P') {
+        e.preventDefault();
+        slides.forEach(function(s){
+          gsap.set(s.querySelectorAll('.anim'), {opacity:1, y:0});
+          gsap.set(s.querySelectorAll('.bar'), {scaleY:1});
+        });
+        setTimeout(function(){ window.print(); }, 200);
+      }
+    });
+
+    // Optional official logo auto-load
+    var probe = new Image();
+    probe.onload = function(){
+      document.getElementById('logoSlot').innerHTML = '<img src="assets/logo.svg" alt="Creative Team Production">';
+    };
+    probe.onerror = function(){
+      var probe2 = new Image();
+      probe2.onload = function(){
+        document.getElementById('logoSlot').innerHTML = '<img src="assets/logo.png" alt="Creative Team Production">';
+      };
+      probe2.src = 'assets/logo.png';
+    };
+    probe.src = 'assets/logo.svg';
+
+    updateNav();
+    animSlide(0);
+  })();
+</script>
+</body>
+</html>
